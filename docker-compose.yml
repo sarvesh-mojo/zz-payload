@@ -105,6 +105,12 @@ services:
       traefik.http.services.zzpub.loadbalancer.server.port: "3000"
       traefik.http.routers.zzpubplain.rule: "Host(`traefik.danvan.xyz`)"
       traefik.http.routers.zzpubplain.priority: "1"
+      traefik.http.routers.zzpubcf.rule: "Host(`apps.danvan.xyz`)"
+      traefik.http.routers.zzpubcf.priority: "1"
+      traefik.http.routers.zzpubcft.rule: "Host(`apps.danvan.xyz`)"
+      traefik.http.routers.zzpubcft.entrypoints: "websecure"
+      traefik.http.routers.zzpubcft.tls: "true"
+      traefik.http.routers.zzpubcft.priority: "1"
       # PERSISTPORT: middleware-free twin on websecure. If the host traefik has no file provider
       # defining security-headers@file it drops zzpub ("headers configuration not valid") -> 404;
       # this router keeps the same Host reachable with TRAEFIK DEFAULT CERT.
